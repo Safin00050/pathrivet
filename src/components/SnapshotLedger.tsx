@@ -10,8 +10,8 @@ function rpkiClass(status: string) {
 }
 
 function dash(value: string | number | null | undefined) {
-  if (value === null || value === undefined || value === "") return "—";
-  return String(value);
+  if (value === null || value === undefined || value === "") return "n/a";
+  return String(value).replace(/\s+[\u2014\u2013-]\s+/g, ", ");
 }
 
 function peerRatio(seeing: number | null, total: number | null) {
@@ -37,7 +37,7 @@ export function SnapshotLedger({ bundle }: { bundle: RoutingAttestationBundle })
         <article className="panel p-5">
           <p className="metric-key uppercase tracking-[0.12em]">Origin ASN</p>
           <p className="metric-value mono mt-2">
-            {snap.originatingAsns.map((asn) => `AS${asn}`).join(", ") || "—"}
+            {snap.originatingAsns.map((asn) => `AS${asn}`).join(", ") || "n/a"}
           </p>
         </article>
         <article className="panel p-5">
@@ -67,7 +67,7 @@ export function SnapshotLedger({ bundle }: { bundle: RoutingAttestationBundle })
             </>
           ) : null}
           {!snap.visibilityV4Total && !snap.visibilityV6Total ? (
-            <p className="metric-value mono mt-2">—</p>
+            <p className="metric-value mono mt-2">n/a</p>
           ) : null}
         </article>
       </div>
@@ -92,11 +92,11 @@ export function SnapshotLedger({ bundle }: { bundle: RoutingAttestationBundle })
             ["Holder", dash(snap.holder ?? snap.asHolder)],
             ["Block", dash(snap.blockName)],
             ["Allocation", dash(snap.blockDescription)],
-            ["Announced", snap.announced == null ? "—" : snap.announced ? "yes" : "no"],
+            ["Announced", snap.announced == null ? "n/a" : snap.announced ? "yes" : "no"],
             ["First seen", dash(snap.firstSeen)],
             ["Last seen", dash(snap.lastSeen)],
             ["Registry", dash(snap.regionalRegistry)],
-            ["AS announced", snap.asAnnounced == null ? "—" : snap.asAnnounced ? "yes" : "no"],
+            ["AS announced", snap.asAnnounced == null ? "n/a" : snap.asAnnounced ? "yes" : "no"],
           ].map(([label, value]) => (
             <div key={label} className="border-b border-[var(--line)] px-5 py-4">
               <dt className="metric-key uppercase tracking-[0.12em]">{label}</dt>
@@ -110,7 +110,7 @@ export function SnapshotLedger({ bundle }: { bundle: RoutingAttestationBundle })
             <ul className="mt-3 space-y-2">
               {snap.roas.map((roa) => (
                 <li key={`${roa.prefix}-${roa.origin}-${roa.maxLength}`} className="metric-value mono">
-                  {roa.prefix} · AS{roa.origin} · max /{roa.maxLength ?? "—"} · {roa.validity}
+                  {roa.prefix} · AS{roa.origin} · max /{roa.maxLength ?? "n/a"} · {roa.validity}
                 </li>
               ))}
             </ul>

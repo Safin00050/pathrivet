@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     q: "Why does the header say “Built for Primus” right now?",
-    a: "Primus signing turns on only when both PATHRIVET_PRIMUS_APP_ID and PATHRIVET_PRIMUS_APP_SECRET are configured. Until then the site still reads live RIPEstat data and issues HMAC receipts. When both keys are present, the badge switches to Live on Primus.",
+    a: "Primus signing turns on only when both Primus application credentials are configured. Until then the site still reads live RIPEstat data and issues HMAC receipts. When both keys are present, the badge switches to Live on Primus.",
   },
   {
     q: "Can I verify any IPv4 or IPv6 address?",
@@ -46,7 +46,7 @@ export function FaqAccordion() {
             >
               <span>{item.q}</span>
               <span className="faq-icon" aria-hidden="true">
-                {expanded ? "–" : "+"}
+                {expanded ? <span className="faq-minus" /> : "+"}
               </span>
             </button>
             {expanded ? <p className="faq-answer">{item.a}</p> : null}

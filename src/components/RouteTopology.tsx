@@ -22,17 +22,17 @@ export function RouteTopology({
       label: "Origin ASN",
       value: snap?.originatingAsns.length
         ? snap.originatingAsns.map((asn) => `AS${asn}`).join(", ")
-        : "—",
+        : "n/a",
     },
-    { label: "RPKI ROA", value: snap ? snap.rpkiStatus : "—" },
+    { label: "RPKI ROA", value: snap ? snap.rpkiStatus : "n/a" },
     {
       label: "RIS peers",
       value:
         snap?.visibilityV4Seeing != null
-          ? `${snap.visibilityV4Seeing}/${snap.visibilityV4Total ?? "—"} IPv4`
+          ? `${snap.visibilityV4Seeing}/${snap.visibilityV4Total ?? "n/a"} IPv4`
           : snap?.visibilityV6Seeing != null
-            ? `${snap.visibilityV6Seeing}/${snap.visibilityV6Total ?? "—"} IPv6`
-            : "—",
+            ? `${snap.visibilityV6Seeing}/${snap.visibilityV6Total ?? "n/a"} IPv6`
+            : "n/a",
     },
   ];
 
