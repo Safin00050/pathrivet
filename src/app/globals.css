@@ -500,6 +500,14 @@ h3,
   font-weight: 700;
 }
 
+.faq-minus {
+  display: block;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
 .faq-icon {
   color: var(--magenta);
   font-size: 1.5rem;

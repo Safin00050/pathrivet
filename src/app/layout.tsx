@@ -26,7 +26,7 @@ const plex = IBM_Plex_Mono({
 const siteUrl = publicSiteUrl();
 
 export const metadata: Metadata = {
-  title: "Pathrivet — route inspection and RPKI receipts",
+  title: "Pathrivet: route inspection and RPKI receipts",
   description:
     "Prove who owns an internet route. Pathrivet checks live BGP and RPKI records, then issues a receipt anyone can verify.",
   icons: {
