@@ -21,7 +21,7 @@ import type {
 } from "./types";
 
 const PREVIEW_NOTICE =
-  "Preview mode is reading live RIPEstat JSON. Primus signing starts automatically once PATHRIVET_PRIMUS_APP_ID and PATHRIVET_PRIMUS_APP_SECRET are set.";
+  "Preview mode is reading live RIPEstat JSON. Primus signing starts automatically once both Primus application credentials are set.";
 
 async function collectPreview(
   endpoint: EndpointId,

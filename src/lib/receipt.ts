@@ -139,7 +139,7 @@ export async function verifyReceiptInput(input: string): Promise<{
         checked: false,
         verified: null,
         detail:
-          "Primus signatures are not present on preview receipts. Live signing starts automatically once PATHRIVET_PRIMUS_APP_ID and PATHRIVET_PRIMUS_APP_SECRET are set.",
+          "Primus signatures are not present on preview receipts. Live signing starts automatically once both Primus application credentials are set.",
       },
     };
   }

@@ -24,7 +24,7 @@ export function tokenSecret(): string {
   const configured = process.env.PATHRIVET_TOKEN_SECRET?.trim();
   if (configured) {
     if (configured.length < 32) {
-      throw new Error("PATHRIVET_TOKEN_SECRET must be at least 32 characters.");
+      throw new Error("The receipt signing secret must be at least 32 characters.");
     }
     return configured;
   }
