@@ -57,7 +57,7 @@ npm run build
 
 ## API
 
-- `POST /api/attest` — run one or more checks and return a bundle plus a signed `pendingToken`
-- `POST /api/receipts` — turn a `pendingToken` into a shareable receipt link
-- `POST /api/verify` — check a receipt URL or receipt JSON
-- `GET /api/status` — RIPEstat reachability and whether Primus credentials are configured
+- `POST /api/attest`: run one or more checks and return a bundle plus a signed `pendingToken`
+- `POST /api/receipts`: turn a `pendingToken` into a shareable receipt link
+- `POST /api/verify`: check a receipt URL or receipt JSON
+- `GET /api/status`: RIPEstat reachability and whether Primus credentials are configured
