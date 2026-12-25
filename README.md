@@ -8,7 +8,7 @@ Pathrivet inspects a live BGP route, shows who announces it, and keeps a receipt
 - Runs four checks, separately or together:
   - Prefix and ASN (`network-info`, `prefix-overview`)
   - RPKI ROA validation (`rpki-validation`)
-  - RIS peer visibility (`routing-status`, plus looking-glass AS paths for observed upstreams)
+  - RIS peer visibility (`routing-status`: RIS peers seeing the prefix, totals, first seen and last seen)
   - AS holder (`as-overview`)
 - Issues a self-contained receipt at `/r/[id]#p=...`. The signed payload sits in the link fragment, so even a full audit receipt stays within browser and server URL limits.
 - Verifies that receipt at `/verify`. A one-character change fails the signature check.
