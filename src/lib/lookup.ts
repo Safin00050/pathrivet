@@ -1,7 +1,6 @@
 import { attestSingleUrl } from "./primus";
 import {
   applyAsOverview,
-  applyLookingGlass,
   applyNetworkInfo,
   applyPrefixOverview,
   applyRpki,
@@ -124,19 +123,9 @@ export async function runLookup(
       snapshot,
       proofs,
     );
-    try {
-      await collect(
-        "looking-glass",
-        { resource: prefix },
-        applyLookingGlass,
-        snapshot,
-        proofs,
-        true,
-      );
-    } catch (error) {
-      if (live) throw error;
-      snapshot.observedUpstreams = [];
-    }
+    // Visibility comes from routing-status alone. The looking-glass response is
+    // about 158 KB and its Primus attestation stalls on Vercel, while
+    // routing-status carries the RIS peer counts and first/last seen times.
   }
 
   if (checks.includes("holder")) {
